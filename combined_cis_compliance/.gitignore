@@ -32,3 +32,7 @@ crosscheck*.json
 /cis_compliance_dashboard_prototype/docs/evaluation
 /cis_compliance_dashboard_prototype/docs/handover
 /cis_compliance_dashboard_prototype/docs/inputs
+
+# Design and operations notes: our own documentation, not needed to run the program (removed 1 December 2026).
+/docs/
+/cis_compliance_dashboard_prototype/docs/

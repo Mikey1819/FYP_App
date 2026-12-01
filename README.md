@@ -109,10 +109,6 @@ Never use the program on the laptop it runs on: it is meant for servers only.
 - **Your results and history stay on your laptop.** Passwords are kept only while you are connected.
 - **If the AI is not available,** you can still view all earlier results, and the program says so on screen.
 
-## More information
+## For developers
 
-- [Architecture](combined_cis_compliance/docs/design/ARCHITECTURE.md): how the agents and their checks work
-- [Connecting a server](combined_cis_compliance/docs/vm/VM_CONNECTION_SETUP.md): pairing and connection problems in more detail
-- [Ubuntu operations](combined_cis_compliance/cis_compliance_dashboard_prototype/docs/OPERATIONS.md): Ubuntu setup, backup and recovery
-
-**For developers:** to run the automated tests, open PowerShell in `combined_cis_compliance\cis_compliance_dashboard_prototype` and run `..\.venv-integration\Scripts\python.exe -m unittest discover -s tests`.
+To run the automated tests, open PowerShell in `combined_cis_compliance\cis_compliance_dashboard_prototype` and run `..\.venv-integration\Scripts\python.exe -m unittest discover -s tests`.
