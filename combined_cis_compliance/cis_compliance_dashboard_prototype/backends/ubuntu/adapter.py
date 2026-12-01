@@ -2,7 +2,7 @@
 
 Assessment and execution stay closed until the source, collector, runner and recovery gates are met.
 Stored assessments are served read-only after re-validation; this backend never invents findings,
-risk scores or execution outcomes. Status is tracked in docs/INTEGRATION_PROGRESS.md.
+risk scores or execution outcomes.
 """
 from dataclasses import dataclass
 from functools import lru_cache

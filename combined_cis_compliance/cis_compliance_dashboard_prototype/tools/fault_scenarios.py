@@ -1,8 +1,7 @@
 """Task 17 fault-scenario matrix: each required scenario, the fixture tests that exercise it, run now.
 
 Every listed test is located and executed; a missing or failing test is reported as such, never assumed. These are
-fixture results (fake channels, temporary stores and state directories), not live VM evidence: live evidence is in
-docs/evaluation/LIVE_VALIDATION.md.
+fixture results (fake channels, temporary stores and state directories), not live VM evidence.
 
 Usage (from the app directory):
   ..\\.venv-integration\\Scripts\\python.exe -B -m tools.fault_scenarios            # print markdown

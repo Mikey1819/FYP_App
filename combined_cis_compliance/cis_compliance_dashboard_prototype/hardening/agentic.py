@@ -493,7 +493,7 @@ class AnalysisTools(_RoleTools):
         if ranked is None:
             raise ValueError(control[:20] + ' is not a scored finding; use check_history for other controls')
         finding = next(f for f in self.analysis['findings'] if f['control_id'] == control)
-        # I and P are named by their benchmark attribute only; the full rule text is in docs/design/RISK_DERIVATION.md.
+        # I and P are named by their benchmark attribute only.
         return dict(control_id=control, title=ranked['title'], observed=ranked['observed'], required=ranked['rule'],
                     score=ranked['score'], factors=ranked['factors'],
                     derivation=dict(I=ranked['factor_reasons']['I'].split(':')[0],

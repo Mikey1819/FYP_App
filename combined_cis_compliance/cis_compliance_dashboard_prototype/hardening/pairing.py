@@ -10,7 +10,7 @@ server's own screen showed stands for having read the key from that screen. The 
 (WinRM has no host key to pin), so its bytes are exactly those of the Windows project.
 Each side proves it knows the code with an HMAC-SHA256 signature keyed by the code, so the code itself never travels
 on the network. The PowerShell helper builds and checks the same messages; both sides are tested against the same
-examples in scripts/server_access/pairing_vectors.json. Design: docs/design/LAN_PAIRING_DESIGN.md.
+examples in scripts/server_access/pairing_vectors.json.
 
 This module only builds and checks messages. Sending them is in pairing_client.py.
 """

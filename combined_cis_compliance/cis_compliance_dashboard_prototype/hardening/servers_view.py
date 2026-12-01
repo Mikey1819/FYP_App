@@ -3,7 +3,7 @@
 This program supports only Windows Server 2022 (stand-alone) and Ubuntu 22.04.5 LTS.
 
 A server is added only by its pairing code: the administrator never types its name, machine identity, address or
-SSH fingerprint. Pairing (docs/design/LAN_PAIRING_DESIGN.md), in the order the checks run:
+SSH fingerprint. Pairing, in the order the checks run:
   1. The administrator types the code shown on the server; find_server() accepts only an answer that proves it.
      The answer also says which operating system the server runs (system_detect.py). The page shows it as a note,
      and only a system this program can check goes on to the login.
@@ -570,7 +570,7 @@ def _show_helpers():
         st.markdown('Copy it **to the server** and run `sudo python3 fyp-pair-ubuntu.py`. It shows the code and the '
                     'SSH host key it will vouch for. While the code is shown it allows the pairing question (UDP '
                     '47815) from local networks through UFW, and removes that rule when it stops. It changes nothing '
-                    'else. The server still needs the FYP helper bundle installed for assessment (docs: OPERATIONS.md).')
+                    'else. The server still needs the FYP helper bundle installed for assessment.')
         st.download_button('Download pairing helper (.py)', ubuntu_helper(), file_name='fyp-pair-ubuntu.py',
                            mime='text/x-python', key='servers_ubuntu_helper', icon=':material/download:',
                            on_click='ignore')

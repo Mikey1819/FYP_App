@@ -1,4 +1,4 @@
-"""Build the hash-checked Ubuntu collector provisioning bundle (the approved docs/VM_SETUP.md preview).
+"""Build the hash-checked Ubuntu collector provisioning bundle.
 
 Usage (from the application directory):
     python -B -m tools.build_ubuntu_bundle --machine-id ID --hostname NAME --user ACCOUNT [output_dir]

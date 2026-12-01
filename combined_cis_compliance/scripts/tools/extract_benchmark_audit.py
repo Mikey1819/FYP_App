@@ -1,4 +1,4 @@
-"""Reproduce the docs/design/BENCHMARK_MAPPING.md source review from the benchmark PDF.
+"""Reproduce the benchmark source review from the benchmark PDF.
 
 For every candidate recommendation in the five selected security areas, the script extracts the title, the PDF and
 printed page, the Profile Applicability and the Rationale, Impact and Audit text, and marks whether the control is one

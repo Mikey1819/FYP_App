@@ -4,7 +4,7 @@ administrator. "Start pairing" shows a one-time code; the laptop that types it i
 one firewall rule lets only paired laptops reach WinRM (TCP 5985). PowerShell Remoting is turned on only if it was
 off. Revert undoes exactly what the helper changed, from the state saved before its first change: anything that was
 already on stays on. It never changes a CIS setting, never enables Basic login or unencrypted WinRM traffic, and
-never handles a password. Design: docs/design/LAN_PAIRING_DESIGN.md.
+never handles a password.
 
   .\FYP-ServerAccess.ps1                                     window: Check status, Start pairing, Revert changes
   .\FYP-ServerAccess.ps1 -Action Pair                        pairing without a window (for example Server Core)

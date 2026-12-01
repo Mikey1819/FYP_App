@@ -5,7 +5,7 @@ backup  - copies every *.sqlite3 under data/ with SQLite's online backup API (a 
           `PRAGMA integrity_check` result. Other files under data/ (evaluation output) are not stores and are skipped.
 verify  - re-checks a backup folder against its manifest: every file present, same hash, integrity ok.
 restore - writes a verified backup into an EMPTY folder only. It never overwrites the live data/ folder; replacing
-          it is a manual step with the app stopped (docs/OPERATIONS.md, "Back up and restore the stores").
+          it is a manual step with the app stopped.
 
 Usage (from the app directory):
   ..\\.venv-integration\\Scripts\\python.exe -B -m tools.backup_stores backup [--to FOLDER]   (default ../store-backups)
