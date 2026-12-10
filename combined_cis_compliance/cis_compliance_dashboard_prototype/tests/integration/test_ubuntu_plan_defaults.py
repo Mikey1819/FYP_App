@@ -51,11 +51,21 @@ class PlanDefaultTests(unittest.TestCase):
         enum = tools.schemas()[0]['function']['parameters']['properties']['fixes']['items']['properties']['reason_code']['enum']
         self.assertNotIn('not_deferred', enum)
 
-    def test_a_false_no_registered_action_deferral_is_still_refused(self):
-        tools = tools_for(LIVE_FAILING, ELIGIBLE)
-        with self.assertRaises(ValueError):
-            tools.call('submit_plan', {'target_id': 'ubuntu:fixture',
-                                       'defers': [{'control_id': '6.3.3.4', 'reason_code': 'no_registered_action'}]})
+    def test_a_false_no_registered_action_deferral_is_proposed_not_refused(self):
+        # Live 3 December 09:21 (and every second round since 17 November): this plan was refused three times
+        # and no plan was stored. The untrue reason is now dropped and the fixes are proposed.
+        failing = ['4.1.4', '4.1.7', '6.3.3.4', '6.3.3.6', '6.3.3.8']
+        tools = tools_for(failing, {c: 'ubuntu.%s.v1' % c for c in failing})
+        result = tools.call('submit_plan', {
+            'target_id': 'ubuntu:fixture',
+            'fixes': [dict(fix('4.1.4'), reason_code='highest_risk'), dict(fix('4.1.7'), reason_code='highest_risk')],
+            'defers': [{'control_id': c, 'reason_code': 'no_registered_action'} for c in failing[2:]]})
+        self.assertEqual(result['status'], 'accepted')
+        plan = tools.rounds.plan
+        self.assertEqual(plan['decisions'], [])
+        self.assertEqual([(f['control_id'], f['reason_code']) for f in plan['fixes']],
+                         [('4.1.4', 'highest_risk'), ('4.1.7', 'highest_risk'), ('6.3.3.4', 'untrue_deferral'),
+                          ('6.3.3.6', 'untrue_deferral'), ('6.3.3.8', 'untrue_deferral')])
 
     def test_the_fixes_card_reason_says_the_planner_did_not_defer_it(self):
         from backends.ubuntu.adapter import _plan_rows

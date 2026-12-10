@@ -40,8 +40,8 @@ class PlanErrorTests(unittest.TestCase):
         tools = tools_for([long_id], {long_id: 'ubuntu.%s.v1' % long_id})
         cases = [dict(fixes=[{'control_id': long_id, 'action_id': 'x' * 200, 'reason_code': 'confirmed_failure'}]),
                  dict(fixes=[{'control_id': long_id, 'action_id': 'ubuntu.%s.v1' % long_id, 'reason_code': 'y' * 200}]),
-                 dict(defers=[{'control_id': long_id, 'reason_code': 'z' * 200}]),
-                 dict(defers=[{'control_id': long_id, 'reason_code': 'no_registered_action'}])]
+                 dict(defers=[{'control_id': long_id, 'reason_code': 'z' * 200}])]
+        # An untrue no_registered_action is no longer refused (2026-12-03): the fix is proposed instead.
         for arguments in cases:
             with self.subTest(arguments=str(arguments)[:60]):
                 self.assertLessEqual(len(refusal(tools, **arguments)), COORDINATOR_LIMIT)

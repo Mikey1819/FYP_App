@@ -25,18 +25,16 @@ class PlanHonestyTests(unittest.TestCase):
                                    rank=lambda r, e: None, eligible=ELIGIBLE)
         return result, self.case.events(result['orchestrator_run_id'])
 
-    def test_no_registered_action_is_refused_for_a_control_that_has_one(self):
+    def test_an_untrue_no_registered_action_is_not_stored_and_the_fix_is_proposed(self):
+        # Since 2026-12-03 the untrue reason is corrected, not refused: three identical refusals at temperature 0
+        # left every second round from 17 November to 3 December with no plan at all.
         other = {'control_id': '5.1.20', 'decision': 'defer', 'reason_code': 'no_registered_action'}
         false = [{'control_id': '1.5.1', 'decision': 'defer', 'reason_code': 'no_registered_action'}, other]
-        manual = [{'control_id': '1.5.1', 'decision': 'defer', 'reason_code': 'needs_manual_review'}, other]
-        result, events = self.round_with(false, manual)
-        rejected = [e['data'] for e in events if e['kind'] == 'tool_rejected']
-        self.assertEqual(len(rejected), 1)
-        self.assertIn('1.5.1', rejected[0]['error'])
-        # Since 2026-11-13 a review deferral of a fixable control with no failed fix behind it still gets its card.
+        result, events = self.round_with(false)
+        self.assertEqual([e for e in events if e['kind'] == 'tool_rejected'], [])
         self.assertEqual(result['plan']['decisions'], [other])
         self.assertIn({'control_id': '1.5.1', 'decision': 'fix', 'action_id': ELIGIBLE['1.5.1'],
-                       'reason_code': 'review_unsupported'}, result['plan']['fixes'])
+                       'reason_code': 'untrue_deferral'}, result['plan']['fixes'])
 
     def test_no_registered_action_stays_valid_for_a_control_without_one(self):
         true = [{'control_id': '5.1.20', 'decision': 'defer', 'reason_code': 'no_registered_action'}]

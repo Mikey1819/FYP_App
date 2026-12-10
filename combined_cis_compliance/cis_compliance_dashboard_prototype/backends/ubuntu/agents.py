@@ -63,7 +63,10 @@ FIX_REASONS = {'confirmed_failure': 'Confirmed CIS failure with a registered fix
 DEFAULT_FIX_REASONS = {'not_deferred': 'Confirmed CIS failure with a registered fix; the planner did not defer it',
                        # 2026-11-13: a review deferral no recorded fact supports does not hide a fixable control.
                        'review_unsupported': 'The Orchestrator suggested manual review, but no earlier fix of it '
-                                             'failed; proposed so you decide'}
+                                             'failed; proposed so you decide',
+                       # 2026-12-03: an untrue "no registered fix" deferral is corrected, not refused.
+                       'untrue_deferral': 'The Orchestrator said no registered fix applies, but one does; proposed '
+                                          'so you decide'}
 LEGACY_FIX_REASONS = {'high_risk': 'High-priority confirmed failure'}  # stored rounds before 2026-11-07 05:00 UTC
 FLAGS = {'highest_risk': 'Among the highest deterministic risk', 'affects_remote_access': 'Affects remote administration',
          'persistent_failure': 'An approved fix of it was applied earlier and it still did not verify Compliant'}
@@ -546,7 +549,7 @@ class OrchestratorTools(_RoleTools):
     def _plan(self, arguments):
         """Validated (defers, fixes, ignored) in the stored plan format; every reason must be true and of its own kind.
         `ignored`: defers entries that cannot change the plan (a fix restated, or a control that is not failing)."""
-        eligible, seen, defers, fixes, ignored, review = self._eligible(), set(), [], [], [], []
+        eligible, seen, defers, fixes, ignored, review, untrue = self._eligible(), set(), [], [], [], [], []
         fix_codes, defer_codes = self._fix_codes(), self._defer_codes()
         for entry in self._entries(arguments.get('fixes', []), 'fixes'):
             if set(entry) != {'control_id', 'action_id', 'reason_code'}:
@@ -587,9 +590,13 @@ class OrchestratorTools(_RoleTools):
                 raise ValueError('%s: %r is not a defer reason_code; use one of: %s'
                                  % (str(entry['control_id'])[:20], str(entry['reason_code'])[:40], ', '.join(sorted(defer_codes))))
             if entry['reason_code'] == 'no_registered_action' and entry['control_id'] in eligible:
-                # A deferral reason must be true (live: qwen3:8b claimed this for 20 offered actions).
-                raise ValueError(entry['control_id'] + ' has registered action ' + eligible[entry['control_id']]
-                                 + ': fix it, or defer with another reason code')
+                # A deferral reason must be true (live: qwen3:8b claimed this for 20 offered actions). Refusing it
+                # never recovered: at temperature 0 the same plan came back three times and no plan was stored (live
+                # 17 November to 3 December: 6.3.3.4, 6.3.3.6 and 6.3.3.8 in every second round). The untrue reason
+                # is not stored; the control is proposed, so the administrator decides.
+                untrue.append(entry['control_id'])
+                seen.add(entry['control_id'])
+                continue
             if (entry['reason_code'] == 'needs_manual_review' and entry['control_id'] in eligible
                     and entry['control_id'] not in getattr(self.rounds, 'fix_failed', frozenset())):
                 # No recorded fact calls for a person first (no earlier fix of it failed): it is proposed, with the
@@ -608,6 +615,8 @@ class OrchestratorTools(_RoleTools):
                       key=lambda c: (ranks.get(c, len(ranks) + 1), c))
         fixes += [{'control_id': c, 'decision': 'fix', 'action_id': eligible[c], 'reason_code': 'review_unsupported'}
                   for c in review]
+        fixes += [{'control_id': c, 'decision': 'fix', 'action_id': eligible[c], 'reason_code': 'untrue_deferral'}
+                  for c in untrue]
         fixes += [{'control_id': c, 'decision': 'fix', 'action_id': eligible[c], 'reason_code': 'not_deferred'}
                   for c in rest]
         return defers, fixes, ignored
